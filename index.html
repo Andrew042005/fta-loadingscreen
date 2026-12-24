@@ -27,7 +27,7 @@ h2{font-size:13px;letter-spacing:6px;margin-top:6px;text-align:center}
 .hud div{display:flex;justify-content:space-between;border-bottom:1px dashed #2a1414;padding:4px 0}
 .hud span:first-child{color:#9a8580}
 .right{flex:1;display:flex;flex-direction:column;min-width:0}
-.log{flex:1;overflow:hidden;padding:16px;font-size:13px;line-height:1.55;display:flex;flex-direction:column;justify-content:flex-end}
+.log{flex:1;overflow:hidden;padding:16px;font-size:13px;line-height:1.55;display:flex;flex-direction:column;justify-content:flex-start}
 .log p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log .ok{color:var(--red)}
 .tip{border-top:1px solid var(--red2);padding:12px 16px;min-height:66px}
@@ -67,7 +67,7 @@ window.addEventListener('resize',fit);fit();setTimeout(fit,50);setTimeout(fit,50
 var $=function(i){return document.getElementById(i)},total=0,needed=0,real=false,q=[],typing=false;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function line(t,c){q.push([t,c]);if(!typing)pump()}
-function pump(){if(!q.length){typing=false;return}typing=true;var it=q.shift(),p=document.createElement('p');if(it[1])p.className=it[1];$('log').appendChild(p);var L=$('log');while(L.children.length>40)L.removeChild(L.firstChild);var i=0,s='> '+it[0];(function ty(){p.textContent=s.slice(0,i+=3);if(i<s.length)setTimeout(ty,8);else setTimeout(pump,q.length>5?5:60)})()}
+function pump(){if(!q.length){typing=false;return}typing=true;var it=q.shift(),p=document.createElement('p');if(it[1])p.className=it[1];$('log').appendChild(p);var L=$('log');while(L.children.length>1&&L.scrollHeight>L.clientHeight)L.removeChild(L.firstChild);var i=0,s='> '+it[0];(function ty(){p.textContent=s.slice(0,i+=3);if(i<s.length)setTimeout(ty,8);else setTimeout(pump,q.length>5?5:60)})()}
 var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function tick(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};$('dt').textContent=z(d.getDate())+' '+M[d.getMonth()]+' 2248';$('clk').textContent=z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())+' PST'}
 setInterval(tick,1000);tick();
